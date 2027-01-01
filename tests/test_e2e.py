@@ -19,6 +19,7 @@ Usage:
 """
 
 import argparse
+import io
 import os
 import platform
 import shutil
@@ -31,8 +32,9 @@ from typing import Optional
 
 # Fix Windows console encoding
 if platform.system() == "Windows":
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
 try:
     import requests
