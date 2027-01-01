@@ -30,6 +30,6 @@ def test_service_generation(tmp_path):
 
     # Optional: Verify it's not empty or contains expected content if needed,
     # but existence is the primary goal here.
-    with open(service_file) as f:
+    with open(service_file, encoding="utf-8") as f:
         content = f.read()
         assert len(content) > 0
